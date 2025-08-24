@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My File Hoster</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 40px; }
+    .upload-box { border: 2px dashed #666; padding: 20px; width: 350px; margin: auto; }
+    input[type=file] { margin: 15px 0; }
+    .files-list { margin-top: 30px; }
+    a { text-decoration: none; color: #0066cc; }
+  </style>
+</head>
+<body>
+  <h1>📂 My File Hoster</h1>
+
+  <!-- Upload form -->
+  <form action="upload.php" method="post" enctype="multipart/form-data" class="upload-box">
+    <input type="file" name="fileToUpload" required>
+    <br>
+    <button type="submit">Upload</button>
+  </form>
+
+  <h2>My Files</h2>
+  <div class="files-list">
+    <?php
+      $files = scandir("uploads");
+      foreach ($files as $file) {
+        if ($file != "." && $file != "..") {
+          $url = "uploads/" . urlencode($file);
+          echo "<p><a href='$url' target='_blank'>$file</a></p>";
+        }
+      }
+    ?>
+  </div>
+</body>
+</html>
